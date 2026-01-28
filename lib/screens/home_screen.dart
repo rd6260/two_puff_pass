@@ -3,16 +3,47 @@ import 'package:flutter/material.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  // Design Variables - Easy to customize
+  static const Color accentColor = Color(0xFFFFB088); // Warm pastel peach
+  static const Color backgroundColor = Color(0xFF000000);
+  static const Color cardColor = Color(0xFF1A1A1A);
+  static const Color textPrimary = Color(0xFFFFFFFF);
+  static const Color textSecondary = Color(0xFF8E8E93);
+
+  // Sutta availability data - Easy to add more items
+  static const Map<String, dynamic> suttaAvailability = {
+    'Chhoti Adv': {
+      'count': 15,
+      'icon': Icons.smoking_rooms_rounded,
+      'color': 0xFFFFB088,
+    },
+    'Badi Adv': {
+      'count': 10,
+      'icon': Icons.smoking_rooms_outlined,
+      'color': 0xFFFFB088,
+    },
+    'Red': {
+      'count': 7,
+      'icon': Icons.smoking_rooms_rounded,
+      'color': 0xFFFFB088,
+    },
+    'Davidoff': {
+      'count': 5,
+      'icon': Icons.smoking_rooms_sharp,
+      'color': 0xFFFFB088,
+    },
+  };
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color(0xFF0A0E27),
+      backgroundColor: backgroundColor,
       body: SafeArea(
         child: Column(
           children: [
-            // Header
+            // Minimalist Header
             Padding(
-              padding: const EdgeInsets.all(24.0),
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 8),
               child: Row(
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
@@ -20,33 +51,35 @@ class HomeScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        'Welcome Back',
+                        '2 PUFF PASS',
                         style: TextStyle(
-                          color: Colors.grey[400],
-                          fontSize: 14,
+                          color: textPrimary,
+                          fontSize: 24,
+                          fontWeight: FontWeight.w300,
+                          letterSpacing: 4,
                         ),
                       ),
                       const SizedBox(height: 4),
-                      const Text(
-                        'Smoker',
+                      Text(
+                        'Welcome back',
                         style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 28,
-                          fontWeight: FontWeight.bold,
+                          color: textSecondary,
+                          fontSize: 12,
+                          letterSpacing: 1,
                         ),
                       ),
                     ],
                   ),
                   Container(
-                    padding: const EdgeInsets.all(12),
+                    padding: const EdgeInsets.all(10),
                     decoration: BoxDecoration(
-                      color: const Color(0xFF1A1F3A),
-                      borderRadius: BorderRadius.circular(12),
+                      color: cardColor,
+                      shape: BoxShape.circle,
                     ),
-                    child: const Icon(
-                      Icons.notifications_outlined,
-                      color: Colors.white,
-                      size: 24,
+                    child: Icon(
+                      Icons.notifications_none,
+                      color: textPrimary,
+                      size: 20,
                     ),
                   ),
                 ],
@@ -59,208 +92,109 @@ class HomeScreen extends StatelessWidget {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    // Sutta Availability
-                    const Text(
-                      'Sutta Availability',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: _buildAvailabilityCard(
-                            'Chhoti Adv',
-                            '15',
-                            const Color(0xFF6C5CE7),
-                            Icons.coffee_outlined,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: _buildAvailabilityCard(
-                            'Badi Adv',
-                            '10',
-                            const Color(0xFF0984E3),
-                            Icons.local_cafe_outlined,
-                          ),
-                        ),
-                        const SizedBox(width: 12),
-                        Expanded(
-                          child: _buildAvailabilityCard(
-                            'Red',
-                            '7',
-                            const Color(0xFFD63031),
-                            Icons.local_fire_department_outlined,
-                          ),
-                        ),
-                      ],
-                    ),
-
                     const SizedBox(height: 32),
 
-                    // Your Record
-                    const Text(
-                      'Your Record',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    Container(
-                      padding: const EdgeInsets.all(20),
-                      decoration: BoxDecoration(
-                        gradient: const LinearGradient(
-                          colors: [Color(0xFF1A1F3A), Color(0xFF151932)],
-                          begin: Alignment.topLeft,
-                          end: Alignment.bottomRight,
-                        ),
-                        borderRadius: BorderRadius.circular(20),
-                        border: Border.all(
-                          color: Colors.white.withOpacity(0.1),
-                          width: 1,
-                        ),
-                      ),
-                      child: Column(
-                        children: [
-                          Row(
-                            children: [
-                              Expanded(
-                                child: _buildRecordItem('Today', '1', Icons.today),
-                              ),
-                              Container(
-                                width: 1,
-                                height: 40,
-                                color: Colors.white.withOpacity(0.1),
-                              ),
-                              Expanded(
-                                child: _buildRecordItem('This Week', '3', Icons.date_range),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(height: 16),
-                          Container(
-                            height: 1,
-                            color: Colors.white.withOpacity(0.1),
-                          ),
-                          const SizedBox(height: 16),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: _buildRecordItem('This Month', '8', Icons.calendar_month),
-                              ),
-                              Container(
-                                width: 1,
-                                height: 40,
-                                color: Colors.white.withOpacity(0.1),
-                              ),
-                              Expanded(
-                                child: _buildRecordItem('All Time', '15', Icons.military_tech),
-                              ),
-                            ],
-                          ),
-                        ],
-                      ),
-                    ),
+                    // Stats Overview with Visual Design
+                    _buildStatsOverview(),
 
-                    const SizedBox(height: 32),
+                    const SizedBox(height: 40),
 
-                    // Leaderboard
-                    const Text(
-                      'Leaderboard',
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(height: 16),
-                    
-                    // Top 3
-                    _buildLeaderboardItem(1, 'SmokeKing420', '147', true),
-                    const SizedBox(height: 8),
-                    _buildLeaderboardItem(2, 'CloudChaser', '132', true),
-                    const SizedBox(height: 8),
-                    _buildLeaderboardItem(3, 'NicotineNinja', '118', true),
-                    const SizedBox(height: 16),
-                    
-                    // Divider
+                    // Sutta Availability - Vertical Scrollable
                     Row(
                       children: [
-                        Expanded(
-                          child: Container(
-                            height: 1,
-                            color: Colors.white.withOpacity(0.1),
+                        Text(
+                          'AVAILABILITY',
+                          style: TextStyle(
+                            color: textSecondary,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 2,
                           ),
                         ),
-                        Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Text(
-                            '• • •',
-                            style: TextStyle(
-                              color: Colors.grey[600],
-                              fontSize: 16,
-                            ),
-                          ),
-                        ),
-                        Expanded(
-                          child: Container(
-                            height: 1,
-                            color: Colors.white.withOpacity(0.1),
-                          ),
-                        ),
+                        const SizedBox(width: 8),
+                        Expanded(child: Container(height: 1, color: cardColor)),
                       ],
                     ),
-                    const SizedBox(height: 16),
-                    
-                    // Your standing
-                    _buildLeaderboardItem(5, 'You', '15', false),
+                    const SizedBox(height: 20),
 
-                    const SizedBox(height: 100),
+                    ...suttaAvailability.entries.map((entry) {
+                      return Padding(
+                        padding: const EdgeInsets.only(bottom: 12),
+                        child: _buildAvailabilityCard(
+                          entry.key,
+                          entry.value['count'].toString(),
+                          Color(entry.value['color']),
+                          entry.value['icon'],
+                        ),
+                      );
+                    }).toList(),
+
+                    const SizedBox(height: 40),
+
+                    // Redesigned Leaderboard
+                    Row(
+                      children: [
+                        Text(
+                          'LEADERBOARD',
+                          style: TextStyle(
+                            color: textSecondary,
+                            fontSize: 11,
+                            fontWeight: FontWeight.w500,
+                            letterSpacing: 2,
+                          ),
+                        ),
+                        const SizedBox(width: 8),
+                        Expanded(child: Container(height: 1, color: cardColor)),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+
+                    _buildPodiumLeaderboard(),
+
+                    const SizedBox(height: 20),
+
+                    // Your Position
+                    _buildYourPosition(),
+
+                    const SizedBox(height: 120),
                   ],
                 ),
               ),
             ),
 
-            // Booking Button
+            // Subtle Book Button
             Container(
-              padding: const EdgeInsets.all(24),
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  colors: [
-                    const Color(0xFF0A0E27),
-                    const Color(0xFF0A0E27).withOpacity(0.8),
-                  ],
-                  begin: Alignment.bottomCenter,
-                  end: Alignment.topCenter,
-                ),
-              ),
+              padding: const EdgeInsets.fromLTRB(24, 16, 24, 24),
               child: SizedBox(
                 width: double.infinity,
-                height: 56,
-                child: ElevatedButton(
+                height: 52,
+                child: OutlinedButton(
                   onPressed: () {},
-                  style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF6C5CE7),
-                    foregroundColor: Colors.white,
-                    elevation: 8,
-                    shadowColor: const Color(0xFF6C5CE7).withOpacity(0.5),
+                  style: OutlinedButton.styleFrom(
+                    foregroundColor: accentColor,
+                    side: BorderSide(
+                      color: accentColor.withOpacity(0.3),
+                      width: 1,
+                    ),
                     shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
+                      borderRadius: BorderRadius.circular(26),
                     ),
                   ),
-                  child: const Text(
-                    'Book Now',
-                    style: TextStyle(
-                      fontSize: 18,
-                      fontWeight: FontWeight.bold,
-                      letterSpacing: 1,
-                    ),
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        'BOOK SUTTA',
+                        style: TextStyle(
+                          fontSize: 13,
+                          fontWeight: FontWeight.w500,
+                          letterSpacing: 2,
+                          color: accentColor,
+                        ),
+                      ),
+                      const SizedBox(width: 12),
+                      Icon(Icons.arrow_forward, size: 18, color: accentColor),
+                    ],
                   ),
                 ),
               ),
@@ -271,126 +205,323 @@ class HomeScreen extends StatelessWidget {
     );
   }
 
-  Widget _buildAvailabilityCard(String title, String count, Color color, IconData icon) {
+  Widget _buildStatsOverview() {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(24),
       decoration: BoxDecoration(
-        color: const Color(0xFF1A1F3A),
-        borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: color.withOpacity(0.3),
-          width: 1,
-        ),
+        color: cardColor,
+        borderRadius: BorderRadius.circular(20),
+        border: Border.all(color: accentColor.withOpacity(0.1), width: 1),
       ),
       child: Column(
         children: [
-          Container(
-            padding: const EdgeInsets.all(10),
-            decoration: BoxDecoration(
-              color: color.withOpacity(0.2),
-              borderRadius: BorderRadius.circular(12),
-            ),
-            child: Icon(
-              icon,
-              color: color,
-              size: 24,
-            ),
+          // Large centered stat
+          Column(
+            children: [
+              Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  border: Border.all(
+                    color: accentColor.withOpacity(0.3),
+                    width: 2,
+                  ),
+                ),
+                child: Center(
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        '15',
+                        style: TextStyle(
+                          color: accentColor,
+                          fontSize: 36,
+                          fontWeight: FontWeight.w300,
+                        ),
+                      ),
+                      Text(
+                        'ALL TIME',
+                        style: TextStyle(
+                          color: textSecondary,
+                          fontSize: 9,
+                          letterSpacing: 1,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ),
+            ],
           ),
-          const SizedBox(height: 12),
-          Text(
-            count,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-          const SizedBox(height: 4),
-          Text(
-            title,
-            style: TextStyle(
-              color: Colors.grey[400],
-              fontSize: 12,
-            ),
-            textAlign: TextAlign.center,
+          const SizedBox(height: 32),
+          // Grid of smaller stats
+          Row(
+            children: [
+              Expanded(child: _buildStatItem('1', 'TODAY')),
+              Container(width: 1, height: 40, color: backgroundColor),
+              Expanded(child: _buildStatItem('3', 'WEEK')),
+              Container(width: 1, height: 40, color: backgroundColor),
+              Expanded(child: _buildStatItem('8', 'MONTH')),
+            ],
           ),
         ],
       ),
     );
   }
 
-  Widget _buildRecordItem(String label, String value, IconData icon) {
+  Widget _buildStatItem(String value, String label) {
     return Column(
       children: [
-        Icon(
-          icon,
-          color: const Color(0xFF6C5CE7),
-          size: 20,
-        ),
-        const SizedBox(height: 8),
         Text(
           value,
-          style: const TextStyle(
-            color: Colors.white,
+          style: TextStyle(
+            color: textPrimary,
             fontSize: 24,
-            fontWeight: FontWeight.bold,
+            fontWeight: FontWeight.w300,
           ),
         ),
         const SizedBox(height: 4),
         Text(
           label,
           style: TextStyle(
-            color: Colors.grey[400],
-            fontSize: 12,
+            color: textSecondary,
+            fontSize: 10,
+            letterSpacing: 1,
           ),
-          textAlign: TextAlign.center,
         ),
       ],
     );
   }
 
-  Widget _buildLeaderboardItem(int rank, String username, String score, bool isTopThree) {
-    Color rankColor;
-    if (rank == 1) {
-      rankColor = const Color(0xFFFFD700); // Gold
-    } else if (rank == 2) {
-      rankColor = const Color(0xFFC0C0C0); // Silver
-    } else if (rank == 3) {
-      rankColor = const Color(0xFFCD7F32); // Bronze
-    } else {
-      rankColor = const Color(0xFF6C5CE7);
-    }
-
+  Widget _buildAvailabilityCard(
+    String title,
+    String count,
+    Color color,
+    IconData icon,
+  ) {
     return Container(
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.all(20),
       decoration: BoxDecoration(
-        color: username == 'You' 
-            ? const Color(0xFF6C5CE7).withOpacity(0.2)
-            : const Color(0xFF1A1F3A),
+        color: cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(
-          color: username == 'You'
-              ? const Color(0xFF6C5CE7)
-              : Colors.white.withOpacity(0.1),
-          width: username == 'You' ? 2 : 1,
-        ),
+        border: Border.all(color: color.withOpacity(0.15), width: 1),
       ),
       child: Row(
         children: [
           Container(
-            width: 40,
-            height: 40,
+            width: 48,
+            height: 48,
             decoration: BoxDecoration(
-              color: rankColor.withOpacity(0.2),
+              color: color.withOpacity(0.1),
+              borderRadius: BorderRadius.circular(12),
+            ),
+            child: Icon(icon, color: color, size: 24),
+          ),
+          const SizedBox(width: 16),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  title,
+                  style: TextStyle(
+                    color: textPrimary,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w400,
+                  ),
+                ),
+                const SizedBox(height: 2),
+                Text(
+                  'Available',
+                  style: TextStyle(
+                    color: textSecondary,
+                    fontSize: 11,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Container(
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+            decoration: BoxDecoration(
+              color: color.withOpacity(0.15),
+              borderRadius: BorderRadius.circular(20),
+            ),
+            child: Text(
+              count,
+              style: TextStyle(
+                color: color,
+                fontSize: 18,
+                fontWeight: FontWeight.w500,
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPodiumLeaderboard() {
+    return Container(
+      height: 280,
+      child: Stack(
+        children: [
+          // Podium Base
+          Positioned(
+            bottom: 0,
+            left: 0,
+            right: 0,
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                // 2nd Place
+                Expanded(
+                  child: _buildPodiumPosition(
+                    rank: 2,
+                    name: 'CloudChaser',
+                    score: '132',
+                    height: 100,
+                    color: Color(0xFFC0C0C0).withOpacity(0.3),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                // 1st Place
+                Expanded(
+                  child: _buildPodiumPosition(
+                    rank: 1,
+                    name: 'SmokeKing420',
+                    score: '147',
+                    height: 140,
+                    color: Color(0xFFFFD700).withOpacity(0.3),
+                  ),
+                ),
+                const SizedBox(width: 8),
+                // 3rd Place
+                Expanded(
+                  child: _buildPodiumPosition(
+                    rank: 3,
+                    name: 'NicotineNinja',
+                    score: '118',
+                    height: 80,
+                    color: Color(0xFFCD7F32).withOpacity(0.3),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildPodiumPosition({
+    required int rank,
+    required String name,
+    required String score,
+    required double height,
+    required Color color,
+  }) {
+    Color medalColor;
+    IconData medalIcon;
+
+    if (rank == 1) {
+      medalColor = Color(0xFFFFD700);
+      medalIcon = Icons.emoji_events;
+    } else if (rank == 2) {
+      medalColor = Color(0xFFC0C0C0);
+      medalIcon = Icons.workspace_premium;
+    } else {
+      medalColor = Color(0xFFCD7F32);
+      medalIcon = Icons.workspace_premium;
+    }
+
+    return Column(
+      mainAxisAlignment: MainAxisAlignment.end,
+      children: [
+        // Medal Icon
+        Container(
+          width: 40,
+          height: 40,
+          decoration: BoxDecoration(
+            color: cardColor,
+            shape: BoxShape.circle,
+            border: Border.all(color: medalColor.withOpacity(0.5), width: 2),
+          ),
+          child: Icon(medalIcon, color: medalColor, size: 20),
+        ),
+        const SizedBox(height: 8),
+        // Name
+        Text(
+          name,
+          style: TextStyle(
+            color: textPrimary,
+            fontSize: 11,
+            fontWeight: FontWeight.w500,
+          ),
+          textAlign: TextAlign.center,
+          maxLines: 1,
+          overflow: TextOverflow.ellipsis,
+        ),
+        const SizedBox(height: 4),
+        // Score
+        Text(
+          score,
+          style: TextStyle(
+            color: accentColor,
+            fontSize: 16,
+            fontWeight: FontWeight.w600,
+          ),
+        ),
+        const SizedBox(height: 8),
+        // Podium
+        Container(
+          height: height,
+          decoration: BoxDecoration(
+            color: color,
+            borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
+            border: Border.all(color: medalColor.withOpacity(0.3), width: 1),
+          ),
+          child: Center(
+            child: Text(
+              '#$rank',
+              style: TextStyle(
+                color: medalColor,
+                fontSize: 28,
+                fontWeight: FontWeight.w600,
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildYourPosition() {
+    return Container(
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+        color: cardColor,
+        borderRadius: BorderRadius.circular(16),
+        border: Border.all(color: accentColor.withOpacity(0.3), width: 1.5),
+      ),
+      child: Row(
+        children: [
+          Container(
+            width: 44,
+            height: 44,
+            decoration: BoxDecoration(
+              color: accentColor.withOpacity(0.15),
               shape: BoxShape.circle,
             ),
             child: Center(
               child: Text(
-                '#$rank',
+                '#5',
                 style: TextStyle(
-                  color: rankColor,
+                  color: accentColor,
                   fontSize: 16,
-                  fontWeight: FontWeight.bold,
+                  fontWeight: FontWeight.w600,
                 ),
               ),
             ),
@@ -401,30 +532,33 @@ class HomeScreen extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  username,
+                  'Your Position',
                   style: TextStyle(
-                    color: Colors.white,
-                    fontSize: 16,
-                    fontWeight: username == 'You' ? FontWeight.bold : FontWeight.w500,
+                    color: textSecondary,
+                    fontSize: 11,
+                    letterSpacing: 0.5,
                   ),
                 ),
-                const SizedBox(height: 2),
+                const SizedBox(height: 4),
                 Text(
-                  '$score purchases',
+                  'You',
                   style: TextStyle(
-                    color: Colors.grey[400],
-                    fontSize: 12,
+                    color: textPrimary,
+                    fontSize: 16,
+                    fontWeight: FontWeight.w500,
                   ),
                 ),
               ],
             ),
           ),
-          if (isTopThree)
-            Icon(
-              rank == 1 ? Icons.emoji_events : Icons.workspace_premium,
-              color: rankColor,
-              size: 24,
+          Text(
+            '15',
+            style: TextStyle(
+              color: accentColor,
+              fontSize: 24,
+              fontWeight: FontWeight.w600,
             ),
+          ),
         ],
       ),
     );

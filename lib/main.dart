@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:two_puff_pass/screens/home_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -13,14 +14,5 @@ class MyApp extends StatelessWidget {
       debugShowCheckedModeBanner: false,
       home: const HomeScreen(),
     );
-  }
-}
-
-class HomeScreen extends StatelessWidget {
-  const HomeScreen({super.key});
-
-  @override
-  Widget build(BuildContext context) {
-    return const Scaffold(body: Center(child: Text("Welcome to 2 Puff Pass!")));
   }
 }

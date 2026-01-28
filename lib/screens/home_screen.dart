@@ -127,7 +127,7 @@ class HomeScreen extends StatelessWidget {
                           entry.value['icon'],
                         ),
                       );
-                    }).toList(),
+                    }),
 
                     const SizedBox(height: 40),
 
@@ -173,7 +173,7 @@ class HomeScreen extends StatelessWidget {
                   style: OutlinedButton.styleFrom(
                     foregroundColor: accentColor,
                     side: BorderSide(
-                      color: accentColor.withOpacity(0.3),
+                      color: accentColor.withValues(alpha: 0.3),
                       width: 1,
                     ),
                     shape: RoundedRectangleBorder(
@@ -211,7 +211,7 @@ class HomeScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(20),
-        border: Border.all(color: accentColor.withOpacity(0.1), width: 1),
+        border: Border.all(color: accentColor.withValues(alpha: 0.1), width: 1),
       ),
       child: Column(
         children: [
@@ -224,7 +224,7 @@ class HomeScreen extends StatelessWidget {
                 decoration: BoxDecoration(
                   shape: BoxShape.circle,
                   border: Border.all(
-                    color: accentColor.withOpacity(0.3),
+                    color: accentColor.withValues(alpha: 0.3),
                     width: 2,
                   ),
                 ),
@@ -305,7 +305,7 @@ class HomeScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: color.withOpacity(0.15), width: 1),
+        border: Border.all(color: color.withValues(alpha: 0.15), width: 1),
       ),
       child: Row(
         children: [
@@ -313,7 +313,7 @@ class HomeScreen extends StatelessWidget {
             width: 48,
             height: 48,
             decoration: BoxDecoration(
-              color: color.withOpacity(0.1),
+              color: color.withValues(alpha: 0.1),
               borderRadius: BorderRadius.circular(12),
             ),
             child: Icon(icon, color: color, size: 24),
@@ -346,7 +346,7 @@ class HomeScreen extends StatelessWidget {
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
             decoration: BoxDecoration(
-              color: color.withOpacity(0.15),
+              color: color.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(20),
             ),
             child: Text(
@@ -364,7 +364,7 @@ class HomeScreen extends StatelessWidget {
   }
 
   Widget _buildPodiumLeaderboard() {
-    return Container(
+    return SizedBox(
       height: 280,
       child: Stack(
         children: [
@@ -383,7 +383,7 @@ class HomeScreen extends StatelessWidget {
                     name: 'CloudChaser',
                     score: '132',
                     height: 100,
-                    color: Color(0xFFC0C0C0).withOpacity(0.3),
+                    color: Color(0xFFC0C0C0).withValues(alpha: 0.3),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -394,7 +394,7 @@ class HomeScreen extends StatelessWidget {
                     name: 'SmokeKing420',
                     score: '147',
                     height: 140,
-                    color: Color(0xFFFFD700).withOpacity(0.3),
+                    color: Color(0xFFFFD700).withValues(alpha: 0.3),
                   ),
                 ),
                 const SizedBox(width: 8),
@@ -405,7 +405,7 @@ class HomeScreen extends StatelessWidget {
                     name: 'NicotineNinja',
                     score: '118',
                     height: 80,
-                    color: Color(0xFFCD7F32).withOpacity(0.3),
+                    color: Color(0xFFCD7F32).withValues(alpha: 0.3),
                   ),
                 ),
               ],
@@ -447,7 +447,10 @@ class HomeScreen extends StatelessWidget {
           decoration: BoxDecoration(
             color: cardColor,
             shape: BoxShape.circle,
-            border: Border.all(color: medalColor.withOpacity(0.5), width: 2),
+            border: Border.all(
+              color: medalColor.withValues(alpha: 0.5),
+              width: 2,
+            ),
           ),
           child: Icon(medalIcon, color: medalColor, size: 20),
         ),
@@ -481,7 +484,10 @@ class HomeScreen extends StatelessWidget {
           decoration: BoxDecoration(
             color: color,
             borderRadius: BorderRadius.vertical(top: Radius.circular(12)),
-            border: Border.all(color: medalColor.withOpacity(0.3), width: 1),
+            border: Border.all(
+              color: medalColor.withValues(alpha: 0.3),
+              width: 1,
+            ),
           ),
           child: Center(
             child: Text(
@@ -504,7 +510,10 @@ class HomeScreen extends StatelessWidget {
       decoration: BoxDecoration(
         color: cardColor,
         borderRadius: BorderRadius.circular(16),
-        border: Border.all(color: accentColor.withOpacity(0.3), width: 1.5),
+        border: Border.all(
+          color: accentColor.withValues(alpha: 0.3),
+          width: 1.5,
+        ),
       ),
       child: Row(
         children: [
@@ -512,7 +521,7 @@ class HomeScreen extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(
-              color: accentColor.withOpacity(0.15),
+              color: accentColor.withValues(alpha: 0.15),
               shape: BoxShape.circle,
             ),
             child: Center(
